@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Echo + Reverb</title>
+    <script src="https://cdn.jsdelivr.net/npm/pusher-js@8/dist/web/pusher.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+</head>
+<body>
+    <h1>Testing Echo + Reverb</h1>
+    <script>
+        const echo = new Echo({
+            broadcaster: 'reverb',
+            key: 'app-key',
+            host: 'http://localhost:8080',
+            wsHost: 'localhost',
+            wsPort: 8080,
+            forceTLS: false,
+            disableStats: true
+        });
+
+        echo.channel('contacts')
+            .listen('ContactScoreProcessed', (e) => {
+                console.log('Evento recebido:', e);
+                alert('Evento recebido: ' + JSON.stringify(e));
+            });
+    </script>
+</body>
+</html>
