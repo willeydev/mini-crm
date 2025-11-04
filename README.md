@@ -1,33 +1,29 @@
+
 # Desafio Técnico – Mini CRM de Contatos
 
-Construa uma pequena API REST em Laravel para gerenciar contatos e acompanhar, em tempo real, a evolução do score desses contatos quando um processamento assíncrono for executado.
+API REST em Laravel para gerenciar contatos e acompanhar, em tempo real, a evolução do score desses contatos quando um processamento assíncrono for executado.
 
-A solução **deve** demonstrar o uso de:
+# Instalação
 
-- CRUD completo (HTTP JSON)  
-- **Form Requests** para validação de entrada  
-- **API Resources** para serialização de saída  
-- **Jobs** (dispatch + queue worker)  
-- **Observers**  
-- **Events & Listeners**  
-- **Laravel Reverb** (broadcasting em tempo real)  
+1 - Clone o repositório
 
+2 - Execute: composer install
 
-## 1. Escopo Funcional
+3 - Execute: ./vendor/bin/sail npm install
 
-### Modelo `Contact`
+4 - Execute: ./vendor/bin/sail npm run dev
 
-| Campo        | Tipo                 | Regras / Default                           |
-|--------------|----------------------|--------------------------------------------|
-| `id`         | bigint / PK          | auto-increment                             |
-| `name`       | string               | obrigatório                                |
-| `email`      | string único         | obrigatório \| formato e-mail              |
-| `phone`      | string               | obrigatório                                |
-| `score`      | integer              | default **0**                              |
-| `processed_at` | timestamp nullable | preenchido após processamento do score     |
-| Timestamps   | `created_at`, `updated_at`, `deleted_at` (soft delete)            |
+5 - Execute: ./vendor/bin/sail artisan migrate
 
-### Endpoints CRUD
+6 - Execute: ./vendor/bin/sail artisan queue:work --queue=contacts
+
+7 - Execute: ./vendor/bin/sail artisan reverb:start
+
+8 - Abra no navegador o endereço: http://localhost/broadcast-test
+
+9 - Utilize os endpoints abaixo para manipualar os contatos e processar o score
+
+### Endpoints CRUDc
 
 | Método | Rota                      | Ação                     |
 |--------|---------------------------|--------------------------|
@@ -41,61 +37,3 @@ A solução **deve** demonstrar o uso de:
 
 1. Endpoint
    POST /api/contacts/{id}/process-score
-
-2. A rota dispatcha o job `ProcessContactScore` na fila contacts.
-
-3. O job (simule carga pesada com `sleep(2)` ou cálculo aleatório) deve:
-
-   * Atribuir um score aleatório entre 0 – 100.
-   * Atualizar `processed_at`.
-   * Disparar o evento `ContactScoreProcessed`.
-
-4. **Listener**
-
-   * Gravar em `storage/logs/contact.log` ➜ **ID, email, novo score, timestamp**.
-
-5. **Broadcast** via **Reverb**
-
-   * Canal público: `contacts.{id}`.
-   * Front-end conectado recebe o objeto atualizado em tempo real.
-
----
-
-## 2. Requisitos Técnicos
-
-| Área               | Detalhes                                                                                                                                                                   |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Queues**         | Use **Redis**. <br/>Comando sugerido:<br/>`php artisan queue:work --queue=contacts`                                                  |
-| **Reverb**         | Inicie com:<br/>`php artisan reverb:start`<br/>Inclua no README um exemplo JavaScript de assinatura do canal.                      |
-| **Form Requests**  | Crie classes específicas para **store** e **update** garantindo validação centralizada.                                             |
-| **API Resources**  | Serialize todas as respostas JSON (inclusive erros) usando **Laravel Resource** / **Resource Collection**.                          |
-| **Observer**       | `ContactObserver`<br/>• `saving` → normalizar telefone (somente dígitos).<br/>• `created` → logar criação.                          |
-| **Autenticação**   | Opcional — bônus se utilizar **Laravel Passport**.                                                                                   |
-| **Documentação**   | Este README deve explicar:<br/>• Setup (Laravel Sail ou Docker).<br/>• Como rodar o worker e o Reverb.<br/>• Exemplo de escuta de canal em JS. |
-
----
-
-## 3. Critérios de Avaliação
-
-| ✅ | Critério                                                                                         |
-|----|--------------------------------------------------------------------------------------------------|
-|    | Uso correto de **Form Requests** e **API Resources**                                             |
-|    | Emprego adequado de **Jobs, Events, Listeners e Observers**                                      |
-|    | **Broadcast** funcionando via Reverb                                                             |
-|    | Estrutura e organização do código                                                                |
-|    | Qualidade dos **testes** e cobertura do fluxo principal                                          |
-|    | Clareza da documentação e **facilidade de setup**      
-     
-
----
-
-## 4. Entrega
-
-1. **Clone** este repositório e implemente sua solução.
-2. Faça *commit* em uma branch (`main` ou `develop`) e **publique**.
-3. Prazo de entrega: **1 SEMANA** (máx).
-   Concentre-se em qualidade, não em escopo extra.
-
----
-
-Boa sorte 🚀
