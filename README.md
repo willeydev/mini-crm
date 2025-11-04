@@ -23,6 +23,8 @@ API REST em Laravel para gerenciar contatos e acompanhar, em tempo real, a evolu
 
 9 - Utilize os endpoints abaixo para manipualar os contatos e processar o score
 
+10 - Para executar testes automatizados use: sail artisan test
+
 ### Endpoints CRUDc
 
 | Método | Rota                      | Ação                     |
