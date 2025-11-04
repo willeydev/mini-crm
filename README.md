@@ -15,15 +15,17 @@ API REST em Laravel para gerenciar contatos e acompanhar, em tempo real, a evolu
 
 5 - Execute: ./vendor/bin/sail artisan migrate
 
-6 - Execute: ./vendor/bin/sail artisan queue:work --queue=contacts
+6 - Execute: ./vendor/bin/sail up
 
-7 - Execute: ./vendor/bin/sail artisan reverb:start
+7 - Execute: ./vendor/bin/sail artisan queue:work --queue=contacts
 
-8 - Abra no navegador o endereço: http://localhost/broadcast-test
+8 - Execute: ./vendor/bin/sail artisan reverb:start
 
-9 - Utilize os endpoints abaixo para manipualar os contatos e processar o score
+9 - Abra no navegador o endereço: http://localhost/broadcast-test
 
-10 - Para executar testes automatizados use: sail artisan test
+10 - Utilize os endpoints abaixo para manipualar os contatos e processar o score
+
+11 - Para executar testes automatizados use: sail artisan test
 
 ### Endpoints CRUDc
 
